@@ -16,11 +16,16 @@ public class PointPositionDeterminer {
 
     public String determinePointPosition(String c1, String c2) {
         try {
-            int x = Integer.parseInt(c1);
-            int y = Integer.parseInt(c2);
-            if (Math.abs(x) > 3 || Math.abs(y) > 4) {
+            double dx = Double.parseDouble(c1);
+            double dy = Double.parseDouble(c2);
+            if (dx != (int) dx || dy != (int) dy) {
+                return "not integers coordinates";
+            }
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 4) {
                 return "outside";
             }
+            int x = (int) dx;
+            int y = (int) dy;
             if (Math.abs(x) == 3 && Math.abs(y) == 4) {
                 return "corner";
             }
@@ -35,6 +40,6 @@ public class PointPositionDeterminer {
         catch (NumberFormatException e) {
             System.out.println("Error: Please enter valid integer numbers.");
         }
-        return "unknown";
+        return "not numbers coordinates";
     }
 }
