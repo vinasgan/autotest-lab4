@@ -25,7 +25,11 @@ public class PointPositionDeterminerTest {
             "8, 0, outside",
             "0, -5, outside",
             "0, 7, outside",
-            "a, 1, unknown"
+            "a, 1, not numbers coordinates",
+            "null, abc, not numbers coordinates",
+            "5.2, 4.5, not integers coordinates",
+            "2147483647, 0, outside",
+            "-2147483648, 0, outside",
     })
 
     void testDeterminePointPosition(String x, String y, String expected) {
